@@ -1,0 +1,11 @@
+planning_key,servicenow_number,servicenow_status,sprint,points,squad,repo,service,branch,merge_target,depends_on,title
+STRY0010018,STRY0010018,exists in ServiceNow,1,3,payroll,DTS-DEV-Payroll,payroll,feat/s1/payroll/stry0010018,integration/pi1-s1,STRY0010021,US tax profile field discovery
+STRY0010023,STRY0010023,exists in ServiceNow,1,3,payroll,DTS-DEV-Payroll,payroll,feat/s1/payroll/stry0010023,integration/pi1-s1,STRY0010018,US payroll gap and statutory rule discovery
+STRY0010033,STRY0010033,exists in ServiceNow,1,3,payroll,DTS-DEV-Payroll,payroll,feat/s1/payroll/stry0010033,integration/pi1-s1,STRY0010023,Payroll code structure and dependency plan
+STRY0020071,STRY0020071,exists in ServiceNow,1,3,payroll,DTS-DEV-Payroll,payroll,feat/s1/payroll/stry0020071,integration/pi1-s1,STRY0010023;STRY0020068,"Payroll home, run stages and first-run configuration"
+STRY0020071-S2,,"CREATE in ServiceNow first, then record the number",2,6,payroll,DTS-DEV-Payroll,payroll,feat/s2/payroll/stry0020071-s2,integration/pi1-s2,STRY0020071;STRY0020072-S2;N-SEED,"Payroll home, run stages and first-run configuration — Sprint 2 integration & evidence"
+N-PAYRULE,,"CREATE in ServiceNow first, then record the number",3,5,payroll,DTS-DEV-Payroll,payroll,feat/s3/payroll/n-payrule,integration/pi1-s3,STRY0010018;STRY0010023;STRY0010033;STRY0010038;STRY0010039;N-SEED;N-TAX;STRY0020071-S2,US and India payroll rule packs
+STRY0010034,STRY0010034,exists in ServiceNow,3,3,payroll,DTS-DEV-Payroll,payroll,feat/s3/payroll/stry0010034,integration/pi1-s3,N-PAYRULE,US payroll golden test pack
+STRY0010035,STRY0010035,exists in ServiceNow,3,3,payroll,DTS-DEV-Payroll,payroll,feat/s3/payroll/stry0010035,integration/pi1-s3,N-PAYRULE,India payroll golden test pack
+N-PAY,,"CREATE in ServiceNow first, then record the number",3,8,payroll,DTS-DEV-Payroll,payroll,feat/s3/payroll/n-pay,integration/pi1-s3,N-GL;STRY0020071-S2;N-TIME;N-PAYRULE;STRY0010030;STRY0010034;STRY0010035;N-OUTBOX,"Gross-to-net, payroll approval and ledger posting"
+N-TAXDOC,,"CREATE in ServiceNow first, then record the number",3,5,payroll,DTS-DEV-Payroll,payroll,feat/s3/payroll/n-taxdoc,integration/pi1-s3,N-DOC;STRY0010031;N-PAY,"Payslips, statutory documents and filing readiness"

@@ -1,0 +1,2704 @@
+[
+  {
+    "table": "mfin.payroll_account_map",
+    "source": "proposal",
+    "defined_in": "73_payroll_account_mapping_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "legal_entity_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.legal_entity(id)"
+      },
+      {
+        "column": "role_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.payroll_account_role(role_code)"
+      },
+      {
+        "column": "statutory_code",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "deduction_type",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "account_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.account(id)"
+      },
+      {
+        "column": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'ACTIVE'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "note",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "mfin.payroll_account_role",
+    "source": "proposal",
+    "defined_in": "73_payroll_account_mapping_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "role_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "role_name",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "normal_side",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "allowed_account_types",
+        "type": "text[]",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "keyed_by",
+        "type": "text",
+        "nullable": false,
+        "default": "'NONE'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "is_required",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "display_order",
+        "type": "integer",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "description",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "mfin.payroll_posting_line",
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "posting_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.payroll_run_posting(id)"
+      },
+      {
+        "column": "journal_entry_line_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.journal_entry_line(id)"
+      },
+      {
+        "column": "line_role",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.payroll_account_role(role_code)"
+      },
+      {
+        "column": "statutory_code",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "deduction_type",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "account_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.account(id)"
+      },
+      {
+        "column": "payslip_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_payslip(payslip_id)"
+      },
+      {
+        "column": "employee_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_employee(employee_id)"
+      },
+      {
+        "column": "source_kind",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "source_line_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "debit_amount",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "credit_amount",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "mfin.payroll_run_posting",
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "legal_entity_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.legal_entity(id)"
+      },
+      {
+        "column": "run_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_payroll_run(run_id)"
+      },
+      {
+        "column": "kind",
+        "type": "text",
+        "nullable": false,
+        "default": "'ACCRUAL'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "journal_entry_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.journal_entry(id)"
+      },
+      {
+        "column": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'POSTED'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "posting_date",
+        "type": "date",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "date_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "currency_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "total_debit",
+        "type": "numeric",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "total_credit",
+        "type": "numeric",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "line_count",
+        "type": "integer",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "source_hash",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "posted_by",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "posted_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reversed_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reversed_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reversal_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "check (total_debit = total_credit)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "mfin.payroll_run_posting_exclusion",
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "run_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": true,
+        "references": "wfo.wfo_payroll_run(run_id)"
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "reason",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "excluded_by",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "excluded_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "mfin.tax_category",
+    "source": "live-structure-snapshot",
+    "defined_in": "06_mfin_tables.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "tax_regime_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "category_code",
+        "type": "\"public\".\"citext\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "category_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "recoverable",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'ACTIVE'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "tax_category_pkey: PRIMARY KEY (\"id\")",
+      "fk_tax_category_tax_regime_id: FOREIGN KEY (\"tax_regime_id\") REFERENCES \"mfin\".\"tax_regime\"(\"id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "mfin.tax_jurisdiction",
+    "source": "live-structure-snapshot",
+    "defined_in": "06_mfin_tables.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "tax_regime_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "parent_jurisdiction_id",
+        "type": "\"uuid\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "jurisdiction_code",
+        "type": "\"public\".\"citext\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "jurisdiction_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "jurisdiction_level_code",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "country_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "state_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "city_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'ACTIVE'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "tax_jurisdiction_pkey: PRIMARY KEY (\"id\")",
+      "fk_tax_jurisdiction_city_id: FOREIGN KEY (\"city_id\") REFERENCES \"core\".\"city\"(\"city_id\")",
+      "fk_tax_jurisdiction_country_id: FOREIGN KEY (\"country_id\") REFERENCES \"core\".\"country\"(\"country_id\")",
+      "fk_tax_jurisdiction_parent_jurisdiction_id: FOREIGN KEY (\"parent_jurisdiction_id\") REFERENCES \"mfin\".\"tax_jurisdiction\"(\"id\")",
+      "fk_tax_jurisdiction_state_id: FOREIGN KEY (\"state_id\") REFERENCES \"core\".\"state\"(\"state_id\")",
+      "fk_tax_jurisdiction_tax_regime_id: FOREIGN KEY (\"tax_regime_id\") REFERENCES \"mfin\".\"tax_regime\"(\"id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "mfin.tax_rate",
+    "source": "live-structure-snapshot",
+    "defined_in": "06_mfin_tables.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "tax_category_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "tax_jurisdiction_id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "rate_percent",
+        "type": "numeric(9,4)",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "effective_from",
+        "type": "\"date\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "effective_to",
+        "type": "\"date\"",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'ACTIVE'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "tax_rate_pkey: PRIMARY KEY (\"id\")",
+      "fk_tax_rate_tax_category_id: FOREIGN KEY (\"tax_category_id\") REFERENCES \"mfin\".\"tax_category\"(\"id\")",
+      "fk_tax_rate_tax_jurisdiction_id: FOREIGN KEY (\"tax_jurisdiction_id\") REFERENCES \"mfin\".\"tax_jurisdiction\"(\"id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "mfin.tax_regime",
+    "source": "live-structure-snapshot",
+    "defined_in": "06_mfin_tables.sql",
+    "columns": [
+      {
+        "column": "id",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": "\"gen_random_uuid\"()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "regime_code",
+        "type": "\"public\".\"citext\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "regime_name",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "country_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "regime_type_code",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "\"text\"",
+        "nullable": false,
+        "default": "'ACTIVE'::\"text\"",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "\"now\"()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by",
+        "type": "\"uuid\"",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "tax_regime_pkey: PRIMARY KEY (\"id\")",
+      "fk_tax_regime_country_id: FOREIGN KEY (\"country_id\") REFERENCES \"core\".\"country\"(\"country_id\")",
+      "fk_tax_regime_organization_id: FOREIGN KEY (\"organization_id\") REFERENCES \"core\".\"organization\"(\"organization_id\")"
+    ],
+    "rls": true,
+    "seen_in": [
+      "live-structure-snapshot"
+    ]
+  },
+  {
+    "table": "wfo.wfo_benefit_enrollment",
+    "source": "proposal",
+    "defined_in": "54d_wfo_benefit_enrollment_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "enrollment_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "employee_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "plan_name",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "benefit_type",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "coverage",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "employee_amount",
+        "type": "numeric(14, 2)",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "employer_amount",
+        "type": "numeric(14, 2)",
+        "nullable": false,
+        "default": "0",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "currency_code",
+        "type": "char(3)",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "how_paid",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "effective_from",
+        "type": "date",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "effective_to",
+        "type": "date",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "notes",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "replaces_enrollment_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_benefit_enrollment(enrollment_id)"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_benefit_enrollment_period_chk check (effective_to is null or effective_to >= effective_from)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_compensation_change",
+    "source": "proposal",
+    "defined_in": "43_pay_component_catalog_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "change_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "employee_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "compensation_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "component",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "event",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "old_amount",
+        "type": "numeric(14, 2)",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "new_amount",
+        "type": "numeric(14, 2)",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "currency_code",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "old_effective_from",
+        "type": "date",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "new_effective_from",
+        "type": "date",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "old_effective_to",
+        "type": "date",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "new_effective_to",
+        "type": "date",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "changed_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "changed_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "approval_reference",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_employee_compensation",
+    "source": "migration",
+    "defined_in": "20260930130000_wfo_hire_employee_foundation.sql",
+    "columns": [
+      {
+        "column": "employee_compensation_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "employee_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_employee(employee_id)"
+      },
+      {
+        "column": "compensation_type",
+        "type": "text",
+        "nullable": false,
+        "default": "'base_salary'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "amount",
+        "type": "numeric(14,2)",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "currency_code",
+        "type": "text",
+        "nullable": false,
+        "default": "'USD'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "effective_from",
+        "type": "date",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "effective_to",
+        "type": "date",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "change_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "updated_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "frequency",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "source",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_employee_compensation_amount_positive check (amount >= 0)",
+      "constraint wfo_employee_compensation_effective_order check (effective_to is null or effective_to >= effective_from)",
+      "wfo_employee_compensation_created_by_auth_user_id_fkey: FOREIGN KEY (created_by_auth_user_id) references auth.users (id) on delete set null",
+      "wfo_employee_compensation_updated_by_auth_user_id_fkey: FOREIGN KEY (updated_by_auth_user_id) references auth.users (id) on delete set null"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "wfo.wfo_job_pay_band",
+    "source": "migration",
+    "defined_in": "20260930130000_wfo_hire_employee_foundation.sql",
+    "columns": [
+      {
+        "column": "job_pay_band_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "job_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_job(job_id)"
+      },
+      {
+        "column": "band_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "min_amount",
+        "type": "numeric(14,2)",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "max_amount",
+        "type": "numeric(14,2)",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "currency_code",
+        "type": "text",
+        "nullable": false,
+        "default": "'USD'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "updated_by",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.app_user(user_id)"
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_job_pay_band_range check (max_amount >= min_amount)",
+      "wfo_job_pay_band_created_by_auth_user_id_fkey: FOREIGN KEY (created_by_auth_user_id) references auth.users (id) on delete set null",
+      "wfo_job_pay_band_updated_by_auth_user_id_fkey: FOREIGN KEY (updated_by_auth_user_id) references auth.users (id) on delete set null"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration"
+    ]
+  },
+  {
+    "table": "wfo.wfo_payroll_authority",
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "authority_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "name",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "country_code",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "statutory_codes",
+        "type": "text[]",
+        "nullable": false,
+        "default": "'{}'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "payment_due_day",
+        "type": "smallint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "payment_due_month_offset",
+        "type": "smallint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "return_frequency",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "return_due_day",
+        "type": "smallint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "return_due_month_offset",
+        "type": "smallint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "registration_label",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "registration_number",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_payroll_authority_name_check check (btrim(name) <> '')",
+      "constraint wfo_payroll_authority_pay_day_check check (payment_due_day is null or payment_due_day between 1 and 31)",
+      "constraint wfo_payroll_authority_pay_offset_check check (payment_due_month_offset is null or payment_due_month_offset in (0, 1))",
+      "constraint wfo_payroll_authority_return_freq_check check (return_frequency is null or return_frequency in ('monthly', 'quarterly', 'annual', 'none'))",
+      "constraint wfo_payroll_authority_return_day_check check (return_due_day is null or return_due_day between 1 and 31)",
+      "constraint wfo_payroll_authority_return_offset_check check (return_due_month_offset is null or return_due_month_offset in (0, 1))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_payroll_calendar",
+    "source": "proposal",
+    "defined_in": "36_payroll_calendar_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "calendar_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "pay_frequency",
+        "type": "text",
+        "nullable": false,
+        "default": "'monthly'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "period_rule",
+        "type": "text",
+        "nullable": false,
+        "default": "'calendar_month'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "cutoff_day",
+        "type": "smallint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "pay_date_rule",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "pay_day",
+        "type": "smallint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reminder_days",
+        "type": "smallint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_payroll_calendar_frequency_check check (pay_frequency in ('monthly'))",
+      "constraint wfo_payroll_calendar_period_rule_check check (period_rule in ('calendar_month'))",
+      "constraint wfo_payroll_calendar_cutoff_check check (cutoff_day is null or cutoff_day between 1 and 28)",
+      "constraint wfo_payroll_calendar_pay_rule_check check (pay_date_rule in ('fixed_day', 'last_day', 'last_working_day'))",
+      "constraint wfo_payroll_calendar_pay_day_check check (pay_day is null or pay_day between 1 and 28)",
+      "constraint wfo_payroll_calendar_pay_day_required check (pay_date_rule <> 'fixed_day' or pay_day is not null)",
+      "constraint wfo_payroll_calendar_reminder_check check (reminder_days is null or reminder_days between 0 and 30)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_payroll_download_log",
+    "source": "proposal",
+    "defined_in": "20_payslip_download_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "log_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "kind",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "payslip_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_payslip(payslip_id)"
+      },
+      {
+        "column": "run_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_payroll_run(run_id)"
+      },
+      {
+        "column": "template_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "mfin.invoice_template(id)"
+      },
+      {
+        "column": "actor_auth_user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "wfo_payroll_download_log_kind_check: CHECK (kind in ('payslip_pdf', 'register_csv', 'bank_sheet'))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_payroll_setup_step",
+    "source": "proposal",
+    "defined_in": "20261113100000_payroll_setup_steps_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "step_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "completed_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "completed_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "primary key (organization_id, step_code)",
+      "constraint wfo_payroll_setup_step_code_check check (step_code in ('company_logo', 'payslip_template', 'pay_components', 'pay_calendar', 'pay_groups', 'statutory_registrations', 'tax_rules', 'salary_bank_account', 'approvals_roles', 'ledger_",
+      "wfo_payroll_setup_step_code_check: CHECK (step_code in ('company_logo', 'ledger_accounts', 'pay_components', 'pay_calendar', 'pay_groups', 'statutory_registrations', 'salary_bank_account', 'approvals_roles'))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_payroll_statutory_filing",
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "filing_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "authority_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_payroll_authority(authority_id)"
+      },
+      {
+        "column": "period_start",
+        "type": "date",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "period_end",
+        "type": "date",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "filed_on",
+        "type": "date",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "acknowledgement_number",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'recorded'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "void_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "voided_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "voided_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_payroll_statutory_filing_period_check check (period_end >= period_start)",
+      "constraint wfo_payroll_statutory_filing_ack_check check (btrim(acknowledgement_number) <> '')",
+      "constraint wfo_payroll_statutory_filing_status_check check (status in ('recorded', 'voided'))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_payroll_statutory_payment",
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "payment_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "run_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_payroll_run(run_id)"
+      },
+      {
+        "column": "authority_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_payroll_authority(authority_id)"
+      },
+      {
+        "column": "paid_on",
+        "type": "date",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "amount",
+        "type": "numeric(14, 2)",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reference_number",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "bank_account_note",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'recorded'",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "void_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "voided_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "voided_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "currency_code",
+        "type": "char(3)",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_payroll_statutory_payment_amount_check check (amount > 0)",
+      "constraint wfo_payroll_statutory_payment_reference_check check (btrim(reference_number) <> '')",
+      "constraint wfo_payroll_statutory_payment_status_check check (status in ('recorded', 'voided'))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_tax_form",
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "tax_form_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "employee_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_employee(employee_id)"
+      },
+      {
+        "column": "form_code",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "tax_year",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "origin",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "status",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "answers",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "object_path",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "file_name",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "file_size",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "version",
+        "type": "integer",
+        "nullable": false,
+        "default": "1",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "supersedes_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_tax_form(tax_form_id)"
+      },
+      {
+        "column": "return_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "withdraw_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "submitted_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "submitted_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "decided_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "decided_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "issued_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "issued_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "withdrawn_at",
+        "type": "timestamptz",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "withdrawn_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "updated_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_tax_form_code_check check (form_code in ('IN_FORM16_A', 'IN_FORM16_B', 'IN_FORM12BA', 'IN_FORM12BB', 'US_W2', 'US_W4'))",
+      "constraint wfo_tax_form_year_check check (tax_year ~ '^[0-9]{4}(-[0-9]{2})?$')",
+      "constraint wfo_tax_form_version_check check (version >= 1)",
+      "constraint wfo_tax_form_answers_check check (answers is null or (jsonb_typeof(answers) = 'object' and octet_length(answers::text) <= 20000))",
+      "constraint wfo_tax_form_kind_check check ( (form_code in ('IN_FORM12BB', 'US_W4') and origin = 'employee' and status in ('draft', 'submitted', 'returned', 'approved') and object_path is null) or (form_code in ('IN_FORM16_A', 'IN_FORM16_B', ",
+      "constraint wfo_tax_form_return_reason_check check (status <> 'returned' or nullif(btrim(return_reason), '') is not null)",
+      "constraint wfo_tax_form_withdraw_reason_check check (status <> 'withdrawn' or nullif(btrim(withdraw_reason), '') is not null)"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_tax_form_attachment",
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "attachment_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "tax_form_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_tax_form(tax_form_id)"
+      },
+      {
+        "column": "section",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "object_path",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "file_name",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "file_size",
+        "type": "bigint",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_by_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_tax_form_attachment_section_check check (section ~ '^[a-z0-9_]{1,40}$')"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_tax_form_download_log",
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "log_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "tax_form_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_tax_form(tax_form_id)"
+      },
+      {
+        "column": "attachment_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_tax_form_attachment(attachment_id)"
+      },
+      {
+        "column": "access",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_auth_user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "table": "wfo.wfo_tax_form_event",
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "columns": [
+      {
+        "column": "event_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()",
+        "primary_key": true,
+        "references": null
+      },
+      {
+        "column": "organization_id",
+        "type": "bigint",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "admin.organization(organization_id)"
+      },
+      {
+        "column": "tax_form_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": "wfo.wfo_tax_form(tax_form_id)"
+      },
+      {
+        "column": "action",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "reason",
+        "type": "text",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "actor_auth_user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null,
+        "primary_key": false,
+        "references": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamptz",
+        "nullable": false,
+        "default": "now()",
+        "primary_key": false,
+        "references": null
+      }
+    ],
+    "constraints": [
+      "constraint wfo_tax_form_event_action_check check (action in ('uploaded', 'replaced', 'issued', 'withdrawn', 'saved', 'submitted', 'approved', 'returned', 'reopened', 'proof_added', 'proof_removed'))"
+    ],
+    "rls": true,
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  }
+]

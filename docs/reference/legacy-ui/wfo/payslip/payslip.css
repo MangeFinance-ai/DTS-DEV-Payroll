@@ -1,0 +1,70 @@
+/* Payslip on screen. Self-contained tokens that read the Workforce palette when present and the MFIN palette otherwise,
+   so the same component renders correctly inside My Payslips (wfo) and inside the Monthly Payroll view dialog (mfin).
+   Green is used only for the Published chip. */
+.ps-root {
+  --ps-fg: var(--wfo-fg, var(--dt-text, #0f172a));
+  --ps-muted: var(--wfo-muted-fg, var(--dt-text-muted, #64748b));
+  --ps-surface: var(--wfo-surface, var(--dt-surface, #fff));
+  --ps-soft: var(--wfo-muted, var(--dt-surface-2, #f1f5f9));
+  --ps-border: var(--wfo-border, var(--dt-border, #e2e8f0));
+  --ps-accent: var(--wfo-primary, var(--dt-accent, #2563eb));
+  --ps-tax: var(--wfo-pending, var(--dt-tone-warning, #d97706));
+  --ps-success: var(--wfo-approved, #15803d);
+  --ps-success-soft: var(--wfo-approved-soft, #f0fdf4);
+  color: var(--ps-fg);
+  display: grid;
+  gap: 16px;
+}
+.ps-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ps-logo { display: block; width: auto; max-width: 150px; max-height: 56px; object-fit: contain; margin-bottom: 8px; }
+.ps-head h2 { margin: 0; font-size: 1.25rem; font-weight: 650; }
+.ps-head p { margin: 2px 0 0; color: var(--ps-muted); font-size: 0.85rem; }
+.ps-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--ps-success); background: var(--ps-success-soft); border: 1px solid color-mix(in srgb, var(--ps-success) 30%, transparent); }
+.ps-top { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 16px; align-items: center; }
+.ps-card { border: 1px solid var(--ps-border); border-radius: 12px; background: var(--ps-surface); padding: 14px 16px; }
+.ps-donut { display: grid; justify-items: center; gap: 8px; }
+.ps-donut svg { width: 160px; height: 160px; transform: rotate(-90deg); }
+.ps-donut-track { stroke: var(--ps-soft); }
+.ps-donut-net { stroke: var(--ps-accent); }
+.ps-donut-tax { stroke: var(--ps-tax); }
+.ps-donut-ded { stroke: var(--ps-muted); }
+.ps-donut-centre { position: relative; }
+.ps-donut-centre > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ps-donut-centre strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.ps-donut-centre span { font-size: 0.7rem; color: var(--ps-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.ps-legend { display: grid; gap: 4px; font-size: 0.82rem; width: 100%; }
+.ps-legend div { display: flex; justify-content: space-between; gap: 8px; }
+.ps-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.ps-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ps-card h3 { margin: 0 0 8px; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ps-muted); }
+.ps-lines { list-style: none; margin: 0; padding: 0; display: grid; }
+.ps-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--ps-border); font-size: 0.9rem; }
+.ps-lines li span:last-child, .ps-total span:last-child { font-variant-numeric: tabular-nums; }
+.ps-total { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-weight: 650; }
+.ps-ytd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ps-ytd .ps-card strong { display: block; margin-top: 4px; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.ps-ytd .ps-card span, .ps-ytd .ps-card small { display: block; color: var(--ps-muted); font-size: 0.78rem; }
+.ps-ytd .ps-card span { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+@media (max-width: 720px) { .ps-top, .ps-cols, .ps-ytd { grid-template-columns: minmax(0, 1fr); } }
+
+/* My Payslips page: month list + detail. */
+.ps-page { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.ps-months { display: grid; gap: 6px; }
+.ps-months select { max-width: 160px; }
+.ps-month { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--wfo-border, var(--dt-border, #e2e8f0)); border-radius: 10px; background: var(--wfo-surface, var(--dt-surface, #fff)); color: var(--wfo-fg, var(--dt-text, #0f172a)); cursor: pointer; font: inherit; }
+.ps-month[aria-current='true'] { border-color: var(--wfo-primary, var(--dt-accent, #2563eb)); background: var(--wfo-primary-soft, var(--dt-surface-2, #eff6ff)); font-weight: 600; }
+.ps-month:focus-visible { outline: 2px solid var(--wfo-primary, var(--dt-accent, #2563eb)); outline-offset: 2px; }
+.ps-month small { color: var(--wfo-muted-fg, var(--dt-text-muted, #64748b)); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .ps-page { grid-template-columns: minmax(0, 1fr); } }
+
+/* Dialogs (template picker, admin view). */
+.ps-dialog-wrap { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; }
+.ps-scrim { position: absolute; inset: 0; background: rgb(15 23 42 / 0.5); border: 0; }
+.ps-dialog { position: relative; width: min(100%, 440px); max-height: 90vh; overflow: auto; border-radius: 14px; padding: 20px; background: var(--wfo-surface, var(--dt-surface, #fff)); color: var(--wfo-fg, var(--dt-text, #0f172a)); box-shadow: 0 20px 50px rgb(15 23 42 / 0.25); }
+.ps-dialog.wide { width: min(100%, 880px); }
+.ps-dialog h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.ps-dialog label { display: grid; gap: 4px; font-size: 0.85rem; margin: 12px 0; }
+.ps-dialog select { padding: 8px; border-radius: 8px; border: 1px solid var(--wfo-border, var(--dt-border-strong, #cbd5e1)); background: var(--wfo-surface, var(--dt-surface, #fff)); color: inherit; }
+.ps-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.ps-warning { color: var(--wfo-pending, var(--dt-tone-warning, #92400e)); font-size: 0.85rem; }
+.ps-error { color: var(--wfo-rejected, var(--dt-tone-critical, #b91c1c)); font-size: 0.85rem; }

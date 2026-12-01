@@ -1,0 +1,1880 @@
+[
+  {
+    "function": "mfin.fn_mfin_guard_payroll_posting_line",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_guard_payroll_run_posting",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_account_map_guard",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE",
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "73_payroll_account_mapping_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_account_map_list",
+    "args": "p_legal_entity_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "73_payroll_account_mapping_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_account_map_readiness",
+    "args": "p_legal_entity_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "73_payroll_account_mapping_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_account_map_save",
+    "args": "p_legal_entity_id uuid, p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "73_payroll_account_mapping_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_account_refusal",
+    "args": "p_account_id uuid, p_legal_entity_id uuid, p_role_code text",
+    "returns": "text",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "73_payroll_account_mapping_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_build_lines",
+    "args": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_exclude_run",
+    "args": "p_run_id uuid, p_reason text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_POSTING"
+    ],
+    "privileges_checked": [
+      "APPROVE"
+    ],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_integration_errors",
+    "args": "p_organization_id bigint, p_payroll_month date default null",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_POSTING"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_legal_entities",
+    "args": "",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_POSTING",
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "82c_payroll_posting_lists_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_post_check",
+    "args": "p_run_id uuid, p_posting_date date, p_reason text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_post_preview",
+    "args": "p_run_id uuid, p_posting_date date default null, p_detail boolean default false",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_POSTING"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_post_run",
+    "args": "p_run_id uuid, p_posting_date date default null, p_reason text default null",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_POSTING"
+    ],
+    "privileges_checked": [
+      "APPROVE"
+    ],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_reverse_posting",
+    "args": "p_run_id uuid, p_reversal_date date, p_reason text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_POSTING"
+    ],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_run_is_posted",
+    "args": "p_run_id uuid",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "mfin.fn_mfin_payroll_runs",
+    "args": "p_payroll_month date default null",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_POSTING"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "82c_payroll_posting_lists_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.check_payslip_lock",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": false,
+    "interface_codes": [],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "proposal",
+    "defined_in": "76_payroll_ledger_posting_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_benefit_enrollment_save",
+    "args": "p_employee_id uuid, p_replaces uuid, p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_HR_EMP_BENEFITS"
+    ],
+    "privileges_checked": [
+      "CREATE",
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "54d_wfo_benefit_enrollment_PROPOSED.sql",
+    "grants": [
+      "authenticated",
+      "service_role"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_benefit_enrollments_list",
+    "args": "p_employee_id uuid, p_include_history boolean default false",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_HR_EMP_BENEFITS",
+      "WFO_MY_BENEFITS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "54d_wfo_benefit_enrollment_PROPOSED.sql",
+    "grants": [
+      "authenticated",
+      "service_role"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_compensation_dashboard",
+    "args": "p_organization_id bigint, p_legal_entity uuid default null",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_HR_COMPENSATION"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "54_profile_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_employee_benefits_summary",
+    "args": "p_organization_id bigint, p_employee_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_HR_EMPLOYEE",
+      "WFO_HR_EMP_BANK",
+      "WFO_HR_EMP_BENEFITS",
+      "WFO_HR_EMP_COMPENSATION",
+      "WFO_HR_EMP_LEAVE",
+      "WFO_HR_EMP_TAX",
+      "WFO_MY_BANK",
+      "WFO_MY_COMP",
+      "WFO_MY_LEAVE_BAL",
+      "WFO_MY_TAX"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "54_profile_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_employee_compensation_get",
+    "args": "p_organization_id bigint, p_employee_id uuid, p_as_of date default current_date",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_HR_EMP_COMPENSATION",
+      "WFO_MY_COMP"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "54_profile_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_employee_compensation_history",
+    "args": "p_organization_id bigint, p_employee_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_HR_EMP_COMPENSATION",
+      "WFO_MY_COMP"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "54_profile_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_employee_compensation_save",
+    "args": "p_organization_id bigint, p_employee_id uuid, p_changes jsonb, p_effective_from date, p_reason text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_HR_EMP_COMPENSATION"
+    ],
+    "privileges_checked": [
+      "CREATE",
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "54_profile_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_my_payslip_detail",
+    "args": "p_payslip_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_MY_PAYSLIPS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "20261022100000_wfo_my_payslips_rpc_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_my_payslips",
+    "args": "",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_MY_PAYSLIPS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "20261022100000_wfo_my_payslips_rpc_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_bank_sheet",
+    "args": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_REPORTS"
+    ],
+    "privileges_checked": [
+      "EXPORT",
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "37_payroll_reports_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_home_summary",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL",
+      "MFIN_PAYROLL_HOME",
+      "MFIN_PAYROLL_RUN"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "35_payroll_home_summary_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_readiness",
+    "args": "p_organization_id bigint, p_payroll_month date",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL",
+      "MFIN_PAYROLL_HOME",
+      "MFIN_PAYROLL_RUN"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "74_payroll_run_legal_entity_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_register",
+    "args": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "EXPORT"
+    ],
+    "source": "proposal",
+    "defined_in": "75_payroll_employer_cost_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_report_deduction_summary",
+    "args": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_REPORTS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "37_payroll_reports_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_report_department_cost",
+    "args": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_REPORTS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "75_payroll_employer_cost_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_report_pay_history",
+    "args": "p_employee_id uuid default null",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_REPORTS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "37_payroll_reports_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_report_payslip_status",
+    "args": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_REPORTS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "37_payroll_reports_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_report_run_audit",
+    "args": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_REPORTS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "37_payroll_reports_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_report_runs",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_REPORTS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "37_payroll_reports_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_report_variance",
+    "args": "p_run_id uuid, p_threshold numeric default 10",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_REPORTS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "37_payroll_reports_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_run_roll_status",
+    "args": "p_run_id uuid",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_selected_payslips_check",
+    "args": "p_run_id uuid, p_payslip_ids uuid[], p_privilege text",
+    "returns": "wfo.wfo_payroll_run",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111090000_payroll_selected_payslip_actions_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_setup_step_codes",
+    "args": "",
+    "returns": "table (step_code text, step_position integer, title text)",
+    "security_definer": false,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261113120000_payroll_setup_steps_reorder_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_setup_summary",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "36_payroll_calendar_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_statutory_obligations",
+    "args": "p_organization_id bigint, p_due_soon_days integer default 10",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_STATUTORY"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_statutory_payment_sheet",
+    "args": "p_organization_id bigint, p_authority_id uuid, p_from date, p_to date",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_STATUTORY"
+    ],
+    "privileges_checked": [
+      "EXPORT",
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_statutory_record_filing",
+    "args": "p_organization_id bigint, p_authority_id uuid, p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_STATUTORY"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_statutory_record_payment",
+    "args": "p_organization_id bigint, p_run_id uuid, p_authority_id uuid, p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_STATUTORY"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_statutory_save_authority",
+    "args": "p_organization_id bigint, p_authority_id uuid, p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_STATUTORY"
+    ],
+    "privileges_checked": [
+      "CREATE",
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payroll_statutory_void",
+    "args": "p_organization_id bigint, p_kind text, p_id uuid, p_reason text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_STATUTORY"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "38_payroll_statutory_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payslip_access",
+    "args": "p_payslip_id uuid, p_for_download boolean",
+    "returns": "text",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL",
+      "WFO_MY_PAYSLIPS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "20_payslip_download_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payslip_document",
+    "args": "p_payslip_id uuid, p_download boolean DEFAULT false, p_template_id uuid DEFAULT NULL",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20_payslip_download_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payslip_publish_core",
+    "args": "p_payslip_id uuid",
+    "returns": "wfo.wfo_payslip",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payslip_recalc",
+    "args": "p_payslip_id uuid",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "75_payroll_employer_cost_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_payslip_templates",
+    "args": "p_payslip_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20_payslip_download_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_rpt_comp_payslip_rows",
+    "args": "p_org bigint, p_scope text, p_caller uuid, p_filters jsonb, p_from date, p_to date",
+    "returns": "table (employee_id uuid, department_id uuid, currency_code text, pay_month date, gross numeric)",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "77_wfo_rpt_compensation_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_rpt_compensation",
+    "args": "p_filters jsonb default '{}'::jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "77_wfo_rpt_compensation_PROPOSED.sql",
+    "grants": [
+      "authenticated",
+      "service_role"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_rpt_compensation_core",
+    "args": "p_org bigint, p_scope text, p_caller uuid, p_filters jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "77_wfo_rpt_compensation_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_tax_form_check_code_year",
+    "args": "p_org bigint, p_code text, p_year text",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_tax_form_check_ids",
+    "args": "p_ids uuid[]",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_tax_form_country",
+    "args": "p_org bigint",
+    "returns": "text",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_tax_form_json",
+    "args": "p wfo.wfo_tax_form",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_tax_form_log",
+    "args": "p_form uuid, p_org bigint, p_action text, p_reason text",
+    "returns": "void",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_tax_form_object_readable",
+    "args": "p_name text",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS",
+      "WFO_MY_TAX_FORMS"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_tax_form_object_writable",
+    "args": "p_name text",
+    "returns": "boolean",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS",
+      "WFO_MY_TAX_FORMS"
+    ],
+    "privileges_checked": [
+      "CREATE",
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_tax_form_session",
+    "args": "",
+    "returns": "bigint",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_add_payslip_line",
+    "args": "p_payslip_id uuid, p_kind text, p_type text, p_label text, p_amount numeric",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_approve_payroll_run",
+    "args": "p_run_id uuid",
+    "returns": "wfo.wfo_payroll_run",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "APPROVE"
+    ],
+    "source": "proposal",
+    "defined_in": "74_payroll_run_legal_entity_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_approve_payslip",
+    "args": "p_payslip_id uuid",
+    "returns": "wfo.wfo_payslip",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "APPROVE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111091000_payroll_single_payslip_approver_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_approve_payslips",
+    "args": "p_run_id uuid, p_payslip_ids uuid[]",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [
+      "APPROVE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111090000_payroll_selected_payslip_actions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_benefit_enrollment_immutable",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "54d_wfo_benefit_enrollment_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_cancel_payroll_run",
+    "args": "p_run_id uuid",
+    "returns": "wfo.wfo_payroll_run",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "DELETE"
+    ],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_compensation_change_immutable",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "43_pay_component_catalog_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_compensation_currency_guard",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "43_pay_component_catalog_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_compensation_history",
+    "args": "",
+    "returns": "trigger",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "43_pay_component_catalog_PROPOSED.sql",
+    "grants": [],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_generate_payroll_run",
+    "args": "p_organization_id bigint, p_payroll_month date",
+    "returns": "wfo.wfo_payroll_run",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "74_payroll_run_legal_entity_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_generate_payroll_run_for_entity",
+    "args": "p_organization_id bigint, p_payroll_month date, p_legal_entity_id uuid",
+    "returns": "wfo.wfo_payroll_run",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "proposal",
+    "defined_in": "74_payroll_run_legal_entity_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_issue_tax_forms",
+    "args": "p_ids uuid[]",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_my_tax_forms",
+    "args": "",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_MY_TAX_FORMS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_payroll_calendar_periods",
+    "args": "p_organization_id bigint, p_from date, p_count integer",
+    "returns": "table (period_start date, period_end date, cutoff_date date, pay_date date)",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_HOME",
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "36_payroll_calendar_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_payroll_run_detail",
+    "args": "p_run_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "75_payroll_employer_cost_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_payroll_runs",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "75_payroll_employer_cost_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_payroll_setup_steps",
+    "args": "p_organization_id bigint",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "20261113100000_payroll_setup_steps_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_payslip_detail",
+    "args": "p_payslip_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_publish_payroll_run",
+    "args": "p_run_id uuid",
+    "returns": "wfo.wfo_payroll_run",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_publish_payslip",
+    "args": "p_payslip_id uuid",
+    "returns": "wfo.wfo_payslip",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_publish_payslips",
+    "args": "p_run_id uuid, p_payslip_ids uuid[]",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111090000_payroll_selected_payslip_actions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_register_generated_tax_form",
+    "args": "p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111096000_tax_forms_generate_part_a_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_register_tax_form_proof",
+    "args": "p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_MY_TAX_FORMS"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_register_tax_form_upload",
+    "args": "p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS"
+    ],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_remove_payslip_line",
+    "args": "p_kind text, p_line_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_remove_tax_form_proof",
+    "args": "p_attachment_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "WFO_MY_TAX_FORMS"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_save_payroll_calendar",
+    "args": "p_organization_id bigint, p_payload jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [
+      "CREATE",
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "36_payroll_calendar_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_set_employee_compensation",
+    "args": "p_employee_id uuid, p_effective_from date, p_reason text, p_lines jsonb",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "54_profile_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_set_payroll_setup_step",
+    "args": "p_organization_id bigint, p_step_code text, p_complete boolean",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_PAYROLL_SETUP"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261113100000_payroll_setup_steps_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_set_payslip_line",
+    "args": "p_kind text, p_line_id uuid, p_amount numeric",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_MONTHLY_PAYROLL"
+    ],
+    "privileges_checked": [
+      "UPDATE"
+    ],
+    "source": "proposal",
+    "defined_in": "13_payroll_stage2_functions_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_tax_form_detail",
+    "args": "p_tax_form_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS",
+      "WFO_MY_TAX_FORMS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_tax_form_file",
+    "args": "p_kind text, p_id uuid",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS",
+      "WFO_MY_TAX_FORMS"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_tax_form_statement",
+    "args": "p_employee_id uuid, p_tax_year text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS"
+    ],
+    "privileges_checked": [
+      "CREATE"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111095000_tax_forms_statement_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_tax_forms",
+    "args": "p_tax_year text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS"
+    ],
+    "privileges_checked": [
+      "READ"
+    ],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  },
+  {
+    "function": "wfo.fn_wfo_withdraw_tax_forms",
+    "args": "p_ids uuid[], p_reason text",
+    "returns": "jsonb",
+    "security_definer": true,
+    "interface_codes": [
+      "MFIN_TAX_FORMS"
+    ],
+    "privileges_checked": [],
+    "source": "proposal",
+    "defined_in": "20261111093000_tax_forms_store_PROPOSED.sql",
+    "grants": [
+      "authenticated"
+    ],
+    "seen_in": [
+      "migration",
+      "proposal"
+    ]
+  }
+]

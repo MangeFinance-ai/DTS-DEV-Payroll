@@ -1,0 +1,50 @@
+/* My tax forms (WFO_MY_TAX_FORMS): year cards and the declaration wizard. Workforce tokens only, so light and dark both work. */
+.tf-years { display: grid; gap: 16px; }
+.tf-card { display: grid; gap: 12px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-surface); }
+.tf-card h2 { margin: 0; font-size: 16px; color: var(--text-heading); }
+.tf-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-subtle); }
+.tf-row.muted { opacity: 0.8; }
+.tf-doc { display: grid; place-items: center; width: 34px; height: 40px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg-surface); color: var(--wfo-primary); flex: none; }
+.tf-row-text { display: grid; gap: 2px; flex: 1 1 260px; min-width: 0; }
+.tf-row-text b { color: var(--text-heading); font-size: 14px; }
+.tf-row-text small { color: var(--text-muted); font-size: 12.5px; }
+.tf-row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.tf-chip { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-surface); color: var(--text-label); border: 1px solid var(--border); white-space: nowrap; }
+.tf-chip.ok { background: var(--wfo-approved-soft); color: var(--wfo-approved); border-color: transparent; }
+.tf-chip.warn { background: var(--wfo-pending-soft); color: var(--wfo-pending); border-color: transparent; }
+.tf-note, .tf-muted { margin: 0; color: var(--text-muted); font-size: 13px; }
+.tf-notice { margin: 0 0 12px; color: var(--text-body); }
+.tf-wizard { display: grid; gap: 16px; }
+.tf-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 12px 14px; list-style: none; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-surface); }
+.tf-steps li { flex: 1 1 140px; }
+.tf-steps button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px; border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.tf-steps button:disabled { cursor: not-allowed; }
+.tf-steps i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--border-strong); border-radius: 50%; font-style: normal; font-size: 12px; font-weight: 700; background: var(--bg-surface); }
+.tf-steps .done i { background: var(--wfo-approved); border-color: var(--wfo-approved); color: #fff; }
+.tf-steps .current button { color: var(--text-heading); font-weight: 600; }
+.tf-steps .current i { background: var(--wfo-primary); border-color: var(--wfo-primary); color: #fff; }
+.tf-returned { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--wfo-pending-soft); color: var(--text-body); font-size: 13px; }
+.tf-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.tf-field { display: grid; gap: 5px; align-content: start; color: var(--text-label); font-size: 13px; font-weight: 600; }
+.tf-field.wide { grid-column: 1 / -1; }
+.tf-field.check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.tf-field input:not([type=checkbox]), .tf-field select, .tf-field textarea { box-sizing: border-box; width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--wfo-border-input, var(--border-input)); border-radius: 8px; background: var(--bg-surface); color: var(--text-body); font: inherit; font-weight: 400; }
+.tf-field textarea { resize: vertical; }
+.tf-field small { color: var(--text-muted); font-size: 12px; font-weight: 400; }
+.tf-field small.tf-error { color: var(--error-text); }
+.tf-proofs { display: grid; gap: 8px; padding-top: 4px; font-size: 13px; color: var(--text-label); }
+.tf-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tf-proof span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.tf-upload { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border: 1.5px dashed var(--border-strong); border-radius: 10px; color: var(--text-muted); cursor: pointer; }
+.tf-review h3 { margin: 8px 0 6px; font-size: 14px; color: var(--text-heading); }
+.tf-review dl { display: grid; gap: 4px; margin: 0; }
+.tf-review dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--border-subtle, var(--border)); font-size: 13px; }
+.tf-review dt { color: var(--text-muted); }
+.tf-review dd { margin: 0; color: var(--text-body); text-align: right; overflow-wrap: anywhere; }
+.tf-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tf-nav-right { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .tf-fields { grid-template-columns: 1fr; }
+  .tf-row-actions { margin-left: 0; }
+}
